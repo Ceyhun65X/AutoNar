@@ -1,5 +1,5 @@
 
-name: Build AutoNar APK
+name: AutoNar APK Build
 
 on:
   workflow_dispatch:
@@ -20,13 +20,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Prepare Android project
-        run: |
-          mkdir -p app/src/main/java/com/autonar/app
-          mkdir -p app/src/main/res/values
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-          echo "AutoNar Android project setup"
+      - name: Build APK
+        run: gradle assembleDebug
 
-      - name: Build
-        run: |
-          echo "Project source files will be added next."
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoNar-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
