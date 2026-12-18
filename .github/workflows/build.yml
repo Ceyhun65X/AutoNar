@@ -1,0 +1,32 @@
+
+name: Build AutoNar APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Prepare Android project
+        run: |
+          mkdir -p app/src/main/java/com/autonar/app
+          mkdir -p app/src/main/res/values
+
+          echo "AutoNar Android project setup"
+
+      - name: Build
+        run: |
+          echo "Project source files will be added next."
